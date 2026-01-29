@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Free Live TV</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+
+<h2>Sansad TV Live (FREE)</h2>
+
+<video id="video" width="640" height="360" controls autoplay></video>
+
+<script>
+    var video = document.getElementById('video');
+    var videoSrc = https://www.hotstar.com/in/sports/cricket/up-warriorz-vs-royal-challengers-bengaluru/1540059761/video/live/watch'';
+
+    if (Hls.isSupported()) {
+        var hls = new Hls();
+        hls.loadSource(videoSrc);
+        hls.attachMedia(video);
+    } 
+    else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = videoSrc;
+    }
+</script>
+
+</body>
+</html>
+
